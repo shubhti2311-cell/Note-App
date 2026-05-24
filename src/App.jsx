@@ -22,11 +22,16 @@ function App() {
     setTitle('')
     setDetails('')
   }
+  const deleteNote=(idx)=>{
+   const copyTask=[...task]
+   copyTask.splice(idx,1)
+   setTask(copyTask)
+  }
 
 
 
   return (
-    <div className='h-screen lg:flex bg-black text-white'>
+    <div className='h-screen w-screen lg:flex bg-black text-white overflow-auto absolute'>
 
       <form onSubmit={(e) => {
         submitHandler(e)
@@ -34,7 +39,7 @@ function App() {
 
         <h1 className='text-4xl mb-2 font-bold'>Add Notes</h1>
 
-        {/* PEHLA INPUT FOR HEADING */}
+        
         <input
           type="text"
           placeholder='Enter Notes Heading'
@@ -45,7 +50,7 @@ function App() {
           }}
         />
 
-        {/* DETAILED VALA INPUT  */}
+        
         <textarea
           type="text"
           className='px-5 w-full font-medium h-32 py-2 flex items-start flex-row border-2 outline-none  rounded '
@@ -73,7 +78,9 @@ function App() {
                 <h3 className='leading-tight text-lg font-bold'>{elem.title}</h3>
                 <p className='mt-2 leading-tight text-xs font-semibold text-gray-600'>{elem.details}</p>
               </div>
-              
+              <button onClick={(idx)=>{
+                deleteNote(idx)
+              }} className='bg-red-500 text-white font-semibold cursor-pointer active:scale-95 w-30 rounded-2xl p-1 '>Delete</button>
             </div>
           })}
         </div>
